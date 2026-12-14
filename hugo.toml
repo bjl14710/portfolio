@@ -1,0 +1,75 @@
+# Overridden at build time by the GitHub Pages workflow (see .github/workflows/hugo.yml).
+baseURL = "https://bjl14710.github.io/portfolio/"
+locale = "en-us"
+title = "Brandon Lee"
+theme = "PaperMod"
+enableRobotsTXT = true
+enableGitInfo = true
+
+[pagination]
+  pagerSize = 10
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[params]
+  env = "production"
+  description = "Embedded and real-time C++ flight software engineer: VxWorks, DO-178C, HIL/SIL test benches and the tooling around them."
+  author = "Brandon Lee"
+  defaultTheme = "auto"
+  mainSections = ["case-studies"]
+  ShowReadingTime = false
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  disableSpecial1stPost = true
+  hideFooter = false
+
+  [params.homeInfoParams]
+    Title = "Brandon Lee"
+    Content = """
+**Embedded and flight software engineer.** About six years writing real-time C++ for flight computers and building the test benches, CI and telemetry that keep that software honest.
+
+- Real-time C++ flight software on **VxWorks 7** for missile flight computers at Raytheon.
+- Fly-by-wire avionics **HIL/SIL** benches, CI/CD and flight telemetry at Skyryse, under **DO-178C**.
+- B.S. Computer Engineering, University of New Mexico · U.S. citizen · DoD Secret (inactive, reinstatable).
+
+Below: a few case studies, each told as *stakes → decision → action → evidence*.
+"""
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/bjl14710"
+  # Uncomment and fill in when ready:
+  # [[params.socialIcons]]
+  #   name = "linkedin"
+  #   url = "https://www.linkedin.com/in/YOUR-HANDLE/"
+  # [[params.socialIcons]]
+  #   name = "email"
+  #   url = "mailto:you@example.com"
+
+[menu]
+  [[menu.main]]
+    name = "Experience"
+    url = "/experience/"
+    weight = 10
+  [[menu.main]]
+    name = "Case studies"
+    url = "/case-studies/"
+    weight = 20
+  [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 30
+  [[menu.main]]
+    name = "Skills"
+    url = "/skills/"
+    weight = 40
+  [[menu.main]]
+    name = "Resume"
+    url = "/resume/"
+    weight = 50

@@ -1,0 +1,59 @@
+# Single source for the Experience page and the Resume page.
+# Rules: exact job titles only (copy from the resume MASTER). Leave `title` empty
+# rather than guessing — the site hides an empty title and `hugo` prints a warning.
+- company: Skyryse
+  location: El Segundo, CA
+  title: Embedded Software Verification / DevOps Engineer
+  period: Jan 2024 – present
+  focus: Fly-by-wire avionics HIL/SIL benches, CI/CD, flight telemetry, DO-178C tooling
+  stack: [C++, Python, Rust, dSPACE, LDRA, ARINC 429, GitLab CI, Docker, InfluxDB, Grafana, AWS]
+  bullets:
+    - "Parallelized GNC regression runs from one at a time to 12 concurrent runners on a 24-core machine shared with Monte Carlo; waits fell from ~4–6 hours to ~20–40 minutes, saving ~81 engineer-hours of waiting over 7 weeks."
+    - "Designed FIFO arbitration for the shared compute: a Monte Carlo run gets every core, only one runs at a time, and in-flight regressions are never killed."
+    - "Built flight telemetry end to end — transmitter on the flight computer, receiver on AWS feeding InfluxDB/Grafana — used by the SIL test, flight test, embedded and GNC teams."
+    - "Rewrote the telemetry receiver from Python to Rust after the Python version proved unreliable and pinned server CPU; telemetry issues largely stopped."
+    - "Built a board-flashing tool so embedded engineers can flash code and set board NVM environment without handling the hardware."
+    - "Traced missing Rx/Tx signals on the HIL bench to a minor-frame change on the embedded side; shipped a short-term fix in the bench and handed the root-cause fix to the owning team."
+    - "Containerized the LDRA environment; build test tooling to DO-178C Tool Qualification Level 5."
+    - "Currently building on-aircraft applications that interface with cockpit displays and flight communications (ARINC 429), and a link from the GNC simulation to X-Plane."
+
+- company: Amazon Project Kuiper
+  location: via Actalent (contract)
+  title: SDET
+  period: ~7 months
+  focus: Automated hardware test infrastructure for satellite line-replaceable units (LRUs)
+  stack: [Python, Jenkins, AWS]
+  bullets:
+    - "Software subject-matter expert for two LRUs: solar arrays and magnetic torquers; contributed to the flight-computer LRU."
+    - "Built the test-station code, test-stand setup, Python scripts and required tests for both LRUs on the program's standard test framework, and owned the LRU-specific design decisions."
+
+- company: Raytheon Missiles & Defense
+  location: ""
+  title: ""   # exact title from resume MASTER
+  period: ~28 months
+  focus: Real-time C++ flight software on VxWorks 7 for missile flight computers
+  stack: [C++, VxWorks 7, Google Test, Python, TI Code Composer Studio, SPI/DMA, JTAG]
+  bullets:
+    - "Wrote real-time C++ flight software on VxWorks 7 for missile flight computers."
+    - "Wrote Google Test suites for flight C++ across most teams I joined, and Python unit tests for internal tools that sped up embedded work."
+    - "Ran formal qualification procedures in front of customers (usually the military), including temperature-chamber testing."
+    - "Came in on a Saturday with the qualification engineer, principal engineer and manager to run code-inspection and behavioral tests on hardware the day after the required tool arrived, finishing ahead of a Monday deadline."
+    - "Hands-on with TI Code Composer Studio, SPI/DMA and JTAG on target hardware."
+
+- company: Bluecom Systems and Consulting
+  location: ""
+  title: ""   # exact title from resume MASTER
+  period: ~10 months
+  focus: Machine learning for cognitive anti-jamming on software-defined radios
+  stack: [Python, GNU Radio, USRP, Embedded Linux, Xilinx]
+  bullets:
+    - "Applied ANN, CNN and reinforcement learning to spectrum sensing, jammer classification and adaptive RF policies on embedded systems for military and space communications."
+    - "Worked in GNU Radio with USRP hardware and embedded Linux on Xilinx boards (WACRs, Radiobot 1.0), including early board-level FPGA work."
+
+- company: Los Alamos National Laboratory
+  location: ""
+  title: Summer Intern
+  period: Undergraduate summer
+  focus: VHDL on satellite FPGAs
+  stack: [VHDL]
+  bullets: []

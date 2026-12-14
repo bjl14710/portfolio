@@ -1,0 +1,28 @@
+{{- /* Renders data/experience.yaml. Usage: {{< experience >}} or {{< experience compact=true >}} */ -}}
+{{- $compact := eq (.Get "compact") "true" -}}
+<div class="xp">
+{{- range hugo.Data.experience }}
+  {{- if not .title }}{{ warnf "experience: %q has no title — add the exact title from the resume MASTER (data/experience.yaml)" .company }}{{ end }}
+  <section class="xp-item">
+    <header class="xp-head">
+      <div>
+        <h3 class="xp-company">{{ .company }}</h3>
+        {{- with .title }}<div class="xp-title">{{ . }}</div>{{ end }}
+      </div>
+      <div class="xp-meta">
+        <span>{{ .period }}</span>
+        {{- with .location }}<span>{{ . }}</span>{{ end }}
+      </div>
+    </header>
+    {{- with .focus }}<p class="xp-focus">{{ . | markdownify }}</p>{{ end }}
+    {{- if and (not $compact) .bullets }}
+    <ul>
+      {{- range .bullets }}<li>{{ . | markdownify }}</li>{{ end }}
+    </ul>
+    {{- end }}
+    {{- with .stack }}
+    <div class="xp-stack">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>
+    {{- end }}
+  </section>
+{{- end }}
+</div>

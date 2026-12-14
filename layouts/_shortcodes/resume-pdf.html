@@ -1,0 +1,6 @@
+{{- /* Shows a download button only once static/resume.pdf exists. */ -}}
+{{- if fileExists "static/resume.pdf" -}}
+<p><a class="resume-btn" href="{{ "resume.pdf" | relURL }}" download="Brandon_Lee_Resume.pdf">Download resume (PDF)</a></p>
+{{- else -}}
+{{- warnf "resume-pdf: static/resume.pdf not found — the download button is hidden until you add it" -}}
+{{- end -}}
