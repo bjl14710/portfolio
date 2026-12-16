@@ -1,9 +1,12 @@
-# Single source for the Experience page and the Resume page.
-# Rules: exact job titles only (copy from the resume MASTER). Leave `title` empty
-# rather than guessing — the site hides an empty title and `hugo` prints a warning.
+# Single source for the Experience tabs.
+# `title` is the exact, official job title (copy from the resume MASTER). Leave it empty
+# rather than guessing — `hugo` prints a warning for each missing one.
+# Optional `display_title`: a role-based heading shown in place of `title`; the official
+# title still appears underneath it, so the page always matches employment records.
 - company: Skyryse
   location: El Segundo, CA
   title: Embedded Software Verification / DevOps Engineer
+  display_title: Embedded Software Engineer — Avionics Tools
   period: Jan 2024 – present
   focus: Fly-by-wire avionics HIL/SIL benches, CI/CD, flight telemetry, DO-178C tooling
   stack: [C++, Python, Rust, dSPACE, LDRA, ARINC 429, GitLab CI, Docker, InfluxDB, Grafana, AWS]

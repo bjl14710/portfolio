@@ -56,7 +56,8 @@
       {{- range $i, $j := hugo.Data.experience }}
       {{- if not $j.title }}{{ warnf "experience: %q has no title — add the exact title from the resume MASTER (data/experience.yaml)" $j.company }}{{ end }}
       <div class="panel" role="tabpanel" id="panel-{{ $i }}" aria-labelledby="tab-{{ $i }}" tabindex="0"{{ if ne $i 0 }} hidden{{ end }}>
-        <h3>{{ with $j.title }}{{ . }}{{ else }}{{ $j.company }}{{ end }}</h3>
+        <h3>{{ or $j.display_title $j.title $j.company }}</h3>
+        {{- if and $j.display_title $j.title (ne $j.display_title $j.title) }}<p class="official">Official title: {{ $j.title }}</p>{{ end }}
         <p class="meta">{{ if $j.title }}{{ upper $j.company }} · {{ end }}{{ with $j.location }}{{ upper . }} · {{ end }}{{ upper $j.period }}</p>
         {{- with $j.focus }}<p class="focus">{{ . }}</p>{{ end }}
         {{- with $j.bullets }}
