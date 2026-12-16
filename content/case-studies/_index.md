@@ -1,7 +1,4 @@
 ---
 title: "Case studies"
-description: "Each one told as stakes → decision → action → evidence."
-cascade:
-  hideMeta: true
-  ShowToc: false
+description: "Work stories, each told as stakes → decision → action → evidence."
 ---

@@ -1,0 +1,15 @@
+{{- $home := "" | relURL }}
+{{- $resume := partialCached "resume-url.html" . }}
+<header class="top">
+  <nav aria-label="Main" class="wrap nav">
+    <a class="brand" href="{{ $home }}"><span class="dot" aria-hidden="true"></span>BRANDON LEE</a>
+    <div class="navl">
+      <a class="nl" href="{{ $home }}#about">About</a>
+      <a class="nl" href="{{ $home }}#experience">Experience</a>
+      <a class="nl" href="{{ $home }}#work">Case studies</a>
+      <a class="nl" href="{{ $home }}#projects">Projects</a>
+      <a class="nl" href="{{ $home }}#contact">Contact</a>
+    </div>
+    <a class="btn solid sm" href="{{ $resume }}">Résumé {{ partial "arrow.html" 14 }}</a>
+  </nav>
+</header>

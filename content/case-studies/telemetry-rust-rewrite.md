@@ -3,9 +3,11 @@ title: "Flight telemetry, end to end — and a Python-to-Rust rewrite"
 summary: "Built the telemetry path from flight computer to Grafana. When the Python receiver became unreliable and pinned the server's CPU, I rewrote it in Rust and the telemetry issues largely stopped."
 weight: 20
 tags: ["Telemetry", "Rust", "AWS", "Skyryse"]
+where: "Skyryse · flight telemetry"
+role: "Built end to end; rewrote the receiver"
+stack: "Rust, Python, AWS, InfluxDB, Grafana"
 ---
 
-**Where:** Skyryse · flight telemetry for the SIL test, flight test, embedded and GNC teams
 
 ## Stakes
 

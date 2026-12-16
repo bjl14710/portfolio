@@ -1,34 +1,32 @@
 # portfolio
 
-My professional portfolio — a [Hugo](https://gohugo.io) site using the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme, deployed to GitHub Pages by GitHub Actions.
+My professional portfolio — a one-page [Hugo](https://gohugo.io) site with its own layouts (no theme), deployed to GitHub Pages by GitHub Actions.
 
-## Layout
+Live (once Pages is on): <https://bjl14710.github.io/portfolio/>
 
-| Path | What it holds |
+## Where to edit
+
+| What | File |
 | --- | --- |
-| `hugo.toml` | Site config: home intro, menu, social links |
-| `data/experience.yaml` | **Single source** for the Experience and Resume pages |
-| `content/case-studies/` | Stories (stakes → decision → action → evidence); listed on the home page |
-| `content/projects.md`, `content/skills.md` | Projects and skills pages |
-| `static/resume.pdf` | Add your one-page PDF here; the download button appears once it exists |
-| `layouts/_shortcodes/` | `experience` (timeline) and `resume-pdf` (download button) |
-| `assets/css/extended/custom.css` | Timeline and button styles |
-| `themes/PaperMod` | Theme, as a git submodule |
+| Contact links (GitHub, LinkedIn, email) and accent color | `hugo.toml` → `[params]` — empty values are hidden |
+| Hero, about, stats, scrolling skills strip, contact line | `data/profile.yaml` |
+| Jobs (Experience tabs) | `data/experience.yaml` — exact titles only |
+| Side projects (cards) | `data/projects.yaml` |
+| Skills grid | `data/skills.yaml` |
+| Case studies | `content/case-studies/*.md` (order by `weight`) |
+| Résumé PDF | add `static/resume.pdf`; every Résumé link switches to it automatically |
+| Look | `assets/css/main.css`; markup in `layouts/` |
+
+`hugo` prints a `WARN` for each job missing a title and while `static/resume.pdf` is missing.
 
 ## Run locally
 
 ```bash
-git clone --recurse-submodules https://github.com/bjl14710/portfolio.git
-cd portfolio
-hugo server        # needs Hugo extended >= 0.158 (CI uses 0.162.0)
+hugo server   # Hugo >= 0.146; CI uses 0.172.2
 ```
-
-`hugo` prints a `WARN` for every job missing an exact title and while `static/resume.pdf` is missing.
 
 ## Deploy
 
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-2. GitHub Pages on a free account needs the repository to be **public**.
-3. Push to `main`. The workflow in `.github/workflows/hugo.yml` builds every branch and PR, and deploys only from `main`, to <https://bjl14710.github.io/portfolio/>.
-
-To update the theme: `git submodule update --remote themes/PaperMod`.
+1. Repository **Settings → General → Danger zone → Change visibility → Public** (Pages on a free account needs a public repo).
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. Merge to `main`. `.github/workflows/hugo.yml` builds every branch and PR, and deploys only from `main`.

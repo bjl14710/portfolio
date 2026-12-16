@@ -3,9 +3,11 @@ title: "Owning test software for two satellite LRUs"
 summary: "At Amazon Project Kuiper I was the software SME for the solar-array and magnetic-torquer LRUs, building their test stations on the program's standard framework."
 weight: 40
 tags: ["Hardware test", "Python", "Jenkins", "Kuiper"]
+where: "Amazon Project Kuiper (contract via Actalent)"
+role: "Software SME for two LRUs"
+stack: "Python, Jenkins, AWS"
 ---
 
-**Where:** Amazon Project Kuiper (contract via Actalent) · SDET
 
 ## Stakes
 

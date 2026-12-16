@@ -1,0 +1,18 @@
+# Personal projects shown as cards on the home page. `url` is optional.
+- name: Silmulator
+  status: Closed source
+  text: A polyglot C++/Python/C simulator for SIL, HIL and CIL testing, with SCPI command simulation and a PyQt6 UI. Next up is HIL timing instrumentation, starting with deadline monitoring and frame-time measurement.
+  stack: [C++, Python, C, PyQt6, SCPI]
+- name: Multi-Agent Autonomous Builder
+  status: Personal
+  text: An Orchestrator/Executor agent pipeline on the Anthropic API. Agents take alternating turns, changes are auto-committed with role-attributed Git commits, prompts are logged, and calls are rate-limited with a token bucket. Runs overnight builds on AWS EC2.
+  stack: [Python, Anthropic API, Git, AWS EC2]
+- name: Agentic dev tooling
+  status: Personal
+  text: "PR Desk, where scout agents test and propose changes while I review; /make-tickets for JIRA Cloud (idempotent, with dry runs); a no-host-mount Docker sandbox for unattended Claude Code runs; and a video-to-transcript skill with a Whisper fallback."
+  stack: [Claude Code, JIRA, Docker, Whisper]
+- name: software-lessons
+  status: Open source
+  url: https://github.com/bjl14710/software-lessons
+  text: A lesson and drill generator with shuffled multiple choice, keyword-checked written recall, and an integrity guard that rejects drills made only of multiple choice.
+  stack: [Learning tools]

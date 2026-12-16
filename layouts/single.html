@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="wrap hero hero-cs">
+  <p class="eyebrow in"><a href="{{ "" | relURL }}#work">← CASE STUDIES</a> · {{ printf "%02d" (.Weight | div 10) }}</p>
+  <h1 class="cs-title in" style="animation-delay:.12s">{{ .Title }}</h1>
+  {{- with .Summary }}<p class="lede in" style="animation-delay:.25s">{{ . | plainify }}</p>{{ end }}
+  <dl class="meta-grid in" style="animation-delay:.4s">
+    {{- with .Params.where }}<div><dt>WHERE</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- with .Params.role }}<div><dt>ROLE</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- with .Params.stack }}<div><dt>STACK</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- with .Params.tags }}<div><dt>TAGS</dt><dd>{{ delimit . " · " }}</dd></div>{{ end }}
+  </dl>
+</section>
+<article class="wrap prose">
+  {{ .Content }}
+</article>
+<section class="wrap sec-next">
+  {{- with .PrevInSection }}
+  <a class="card next rv" href="{{ .RelPermalink }}"><span><span class="mono">NEXT</span><span class="next-t">{{ .Title }}</span></span>{{ partial "arrow.html" 36 }}</a>
+  {{- else }}
+  <a class="card next rv" href="{{ "" | relURL }}#work"><span><span class="mono">BACK</span><span class="next-t">All case studies</span></span>{{ partial "arrow.html" 36 }}</a>
+  {{- end }}
+</section>
+{{ end }}

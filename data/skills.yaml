@@ -1,0 +1,9 @@
+# Grouped by depth of use. Never list exposure-only tools here.
+- group: Languages
+  items: "C, C++17/20, Python (core); Go (professional); Rust (working knowledge)"
+- group: Embedded & RTOS
+  items: "VxWorks 7, embedded Linux, STM32, ARM, TI Code Composer Studio, SPI, DMA, JTAG"
+- group: Verification & avionics
+  items: "HIL/SIL benches, dSPACE, LDRA, Google Test, DO-178C, ARINC 429; ISO 26262 and IEC 61508 (working knowledge)"
+- group: Build, data & RF
+  items: "GitLab CI, Jenkins, Docker, CMake, NI TestStand, InfluxDB, Grafana, AWS EC2; GNU Radio, USRP, RF ML (ANN/CNN/RL)"

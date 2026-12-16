@@ -1,0 +1,128 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+{{- $resume := partialCached "resume-url.html" . }}
+
+<section class="wrap hero">
+  <svg class="gauge spin" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#5A6474" stroke-width="0.6"/><circle cx="100" cy="100" r="70" fill="none" stroke="#5A6474" stroke-width="0.6" stroke-dasharray="2 4"/><path d="M100 4v14M100 182v14M4 100h14M182 100h14M32 32l8 8M160 160l8 8M168 32l-8 8M40 160l-8 8" stroke="var(--a)" stroke-width="1.2"/><path d="M30 100h50M120 100h50M92 100l8 8 8-8" fill="none" stroke="var(--a)" stroke-width="1.4"/></svg>
+  <p class="eyebrow in" style="animation-delay:.05s">{{ $p.kicker }}</p>
+  <h1 class="name">
+    <span class="in" style="animation-delay:.15s">{{ $p.first }}</span>
+    <span class="in outline" style="animation-delay:.3s">{{ $p.last }}</span>
+  </h1>
+  <div class="hero-row">
+    <p class="lede in" style="animation-delay:.45s">{{ $p.lede }}</p>
+    <dl class="facts in" style="animation-delay:.6s">
+      {{- range $p.facts }}<dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd>{{ end }}
+    </dl>
+  </div>
+  <div class="cta in" style="animation-delay:.75s">
+    <a class="btn ghost" href="#work">See the work</a>
+    <a class="btn link" href="#contact">Get in touch →</a>
+  </div>
+  <p class="scroll bob" aria-hidden="true">SCROLL ↓</p>
+</section>
+
+<div class="mqw" aria-hidden="true">
+  <div class="mq">
+    {{- range seq 2 }}<span>{{ range $p.marquee }}{{ . }} ✦ {{ end }}</span>{{ end }}
+  </div>
+</div>
+
+<section id="about" class="wrap sec sec-lg">
+  {{ partial "eyebrow.html" "01 — ABOUT" }}
+  <p class="statement rv">{{ $p.about.lead }} <span class="muted">{{ $p.about.muted }}</span></p>
+  <div class="stats">
+    {{- range $p.stats }}
+    <div class="stat rv">
+      <div class="big{{ if .small }} small{{ end }}{{ if .accent }} acc{{ end }}">{{ .big }}</div>
+      <div class="txt">{{ .text }}</div>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section id="experience" class="wrap sec">
+  {{ partial "eyebrow.html" "02 — EXPERIENCE" }}
+  <h2 class="h2 rv">Where I've shipped.</h2>
+  <div class="xp">
+    <div class="tabs" role="tablist" aria-label="Employers">
+      {{- range $i, $j := hugo.Data.experience }}
+      <button class="tab" role="tab" id="tab-{{ $i }}" aria-controls="panel-{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}">
+        {{ $j.company }}<span>{{ $j.period }}</span>
+      </button>
+      {{- end }}
+    </div>
+    <div class="panels">
+      {{- range $i, $j := hugo.Data.experience }}
+      {{- if not $j.title }}{{ warnf "experience: %q has no title — add the exact title from the resume MASTER (data/experience.yaml)" $j.company }}{{ end }}
+      <div class="panel" role="tabpanel" id="panel-{{ $i }}" aria-labelledby="tab-{{ $i }}" tabindex="0"{{ if ne $i 0 }} hidden{{ end }}>
+        <h3>{{ with $j.title }}{{ . }}{{ else }}{{ $j.company }}{{ end }}</h3>
+        <p class="meta">{{ if $j.title }}{{ upper $j.company }} · {{ end }}{{ with $j.location }}{{ upper . }} · {{ end }}{{ upper $j.period }}</p>
+        {{- with $j.focus }}<p class="focus">{{ . }}</p>{{ end }}
+        {{- with $j.bullets }}
+        <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        {{- end }}
+        {{- with $j.stack }}<p class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  <p class="edu rv"><span>EDUCATION</span> B.S. Computer Engineering, University of New Mexico, 2020 &nbsp;·&nbsp; <span>CLEARANCE</span> DoD Secret, favorably adjudicated 2021; inactive, eligible for reinstatement &nbsp;·&nbsp; U.S. citizen</p>
+</section>
+
+<section id="work" class="wrap sec">
+  {{ partial "eyebrow.html" "03 — CASE STUDIES" }}
+  <h2 class="h2 rv">Stakes, decision, evidence.</h2>
+  <div class="cards">
+    {{- range $i, $pg := (where site.RegularPages "Section" "case-studies").ByWeight }}
+    <a class="card rv" href="{{ $pg.RelPermalink }}">
+      <div class="card-top"><span>{{ printf "%02d" (add $i 1) }}</span>{{ partial "arrow.html" 22 }}</div>
+      <h3>{{ $pg.Title }}</h3>
+      <p>{{ $pg.Summary | plainify }}</p>
+      <p class="mono">{{ $pg.Params.where }}</p>
+    </a>
+    {{- end }}
+  </div>
+</section>
+
+<section id="projects" class="wrap sec">
+  {{ partial "eyebrow.html" "04 — PROJECTS" }}
+  <h2 class="h2 rv">Things I build on my own time.</h2>
+  <div class="cards">
+    {{- range $i, $pr := hugo.Data.projects }}
+    <article class="card rv{{ if not $pr.url }} static{{ end }}">
+      <div class="card-top"><span>{{ printf "%02d" (add $i 1) }} · {{ upper $pr.status }}</span>{{ if $pr.url }}{{ partial "arrow.html" 22 }}{{ end }}</div>
+      <h3>{{ with $pr.url }}<a class="stretch" href="{{ . }}" rel="noopener">{{ $pr.name }}</a>{{ else }}{{ $pr.name }}{{ end }}</h3>
+      <p>{{ $pr.text }}</p>
+      <p class="mono">{{ delimit $pr.stack " · " }}</p>
+    </article>
+    {{- end }}
+  </div>
+</section>
+
+<section id="links" class="wrap sec">
+  {{ partial "eyebrow.html" "05 — FILES & SKILLS" }}
+  <h2 class="h2 rv">Grab what you need.</h2>
+  <div class="rows">
+    <a class="row rv" href="{{ $resume }}"><span class="row-t">Résumé</span><span class="row-m">{{ if fileExists "static/resume.pdf" }}PDF · 1 page{{ else }}Experience above · PDF coming soon{{ end }} {{ partial "arrow.html" 20 }}</span></a>
+    {{- with site.Params.github }}<a class="row rv" href="{{ . }}" rel="noopener"><span class="row-t">GitHub</span><span class="row-m">Code and tools {{ partial "arrow.html" 20 }}</span></a>{{ end }}
+    {{- with site.Params.linkedin }}<a class="row rv" href="{{ . }}" rel="noopener"><span class="row-t">LinkedIn</span><span class="row-m">Profile {{ partial "arrow.html" 20 }}</span></a>{{ end }}
+    <a class="row rv" href="#work"><span class="row-t">Case studies</span><span class="row-m">Work write-ups {{ partial "arrow.html" 20 }}</span></a>
+  </div>
+  <div class="skills">
+    {{- range hugo.Data.skills }}
+    <div class="rv"><p class="label">{{ upper .group }}</p><p>{{ .items }}</p></div>
+    {{- end }}
+  </div>
+</section>
+
+<section id="contact" class="wrap sec sec-lg">
+  {{ partial "eyebrow.html" "06 — CONTACT" }}
+  <h2 class="huge rv">{{ $p.contact.line1 }}<br><span class="acc">{{ $p.contact.line2 }}</span></h2>
+  <div class="cta rv">
+    {{- with site.Params.email }}<a class="btn solid lg" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+    {{- with site.Params.linkedin }}<a class="btn ghost lg" href="{{ . }}" rel="noopener">LinkedIn ↗</a>{{ end }}
+    {{- with site.Params.github }}<a class="btn {{ if or site.Params.email site.Params.linkedin }}ghost{{ else }}solid{{ end }} lg" href="{{ . }}" rel="noopener">GitHub ↗</a>{{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,32 @@
+# Text for the home page. Experience lives in experience.yaml; case studies in content/case-studies/.
+kicker: "// REAL-TIME C++ · FLIGHT SOFTWARE · DO-178C"
+first: Brandon
+last: Lee.
+lede: >-
+  Embedded and flight software engineer. Six years writing real-time C++ for flight
+  computers, and building the HIL/SIL benches, CI and telemetry that prove flight software works.
+facts:
+  - [CORE, "C++ · VxWorks 7 · Python"]
+  - [NOW, "Skyryse · fly-by-wire avionics"]
+  - [SEEKING, "Embedded / systems roles"]
+about:
+  lead: >-
+    I wrote real-time C++ for missile flight computers at Raytheon. Now I build the benches,
+    pipelines and telemetry that prove fly-by-wire flight software does what it should.
+  muted: "DO-178C taught me to right-size rigor, not maximize it."
+stats:
+  - big: "6"
+    accent: true
+    text: years of engineering since a B.S. in Computer Engineering (UNM, 2020)
+  - big: "81 h"
+    text: of engineer waiting saved in 7 weeks by running GNC regressions concurrently
+  - big: DO-178C
+    small: true
+    text: flight software and test tooling for safety-critical avionics
+  - big: Secret
+    small: true
+    text: DoD clearance, favorably adjudicated 2021; inactive and eligible for reinstatement
+marquee: [C++17/20, VxWorks 7, Python, Go, DO-178C, HIL/SIL, dSPACE, LDRA, ARINC 429, Google Test, GitLab CI, Docker, "SPI · DMA · JTAG", GNU Radio]
+contact:
+  line1: "Let's build something"
+  line2: "that has to work."

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="wrap hero hero-cs">
+  <p class="eyebrow in">CASE STUDIES</p>
+  <h1 class="cs-title in">{{ .Title }}</h1>
+  {{- with .Description }}<p class="lede in">{{ . }}</p>{{ end }}
+</section>
+<section class="wrap sec" style="padding-top:0">
+  <div class="cards">
+    {{- range $i, $pg := .Pages.ByWeight }}
+    <a class="card rv" href="{{ $pg.RelPermalink }}">
+      <div class="card-top"><span>{{ printf "%02d" (add $i 1) }}</span>{{ partial "arrow.html" 22 }}</div>
+      <h3>{{ $pg.Title }}</h3>
+      <p>{{ $pg.Summary | plainify }}</p>
+      <p class="mono">{{ $pg.Params.where }}</p>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

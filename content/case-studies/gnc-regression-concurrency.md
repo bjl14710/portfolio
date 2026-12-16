@@ -3,9 +3,11 @@ title: "Cutting GNC regression waits from hours to minutes"
 summary: "Regressions ran one at a time on a machine shared with Monte Carlo. Running 12 at once, with a fair way to share the cores, saved about 81 engineer-hours of waiting in 7 weeks."
 weight: 10
 tags: ["CI/CD", "Concurrency", "Skyryse"]
+where: "Skyryse · fly-by-wire avionics"
+role: "Designed and built"
+stack: "GitLab CI, shared 24-core compute"
 ---
 
-**Where:** Skyryse · fly-by-wire avionics
 
 ## Stakes
 

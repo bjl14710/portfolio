@@ -3,9 +3,11 @@ title: "A weekend qualification run that kept a deadline"
 summary: "The tool needed for qualification arrived on a Friday night with a Monday deadline. We ran the code-inspection and behavioral tests on hardware that Saturday so no one downstream was held up."
 weight: 30
 tags: ["Qualification", "Flight software", "Raytheon"]
+where: "Raytheon Missiles & Defense"
+role: "Ran the tests on hardware"
+stack: "Flight software qualification on target hardware"
 ---
 
-**Where:** Raytheon Missiles & Defense · flight software qualification
 
 ## Stakes
 

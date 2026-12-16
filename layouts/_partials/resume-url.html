@@ -1,0 +1,6 @@
+{{- /* The résumé link: the PDF once static/resume.pdf exists, else the Experience section. */ -}}
+{{- if fileExists "static/resume.pdf" -}}
+  {{- return ("resume.pdf" | relURL) -}}
+{{- end -}}
+{{- warnf "static/resume.pdf not found — Résumé links point to the Experience section until you add it" -}}
+{{- return (printf "%s#experience" ("" | relURL)) -}}
